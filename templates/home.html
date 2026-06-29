@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hybrid Enterprise Search</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+{% include 'components/navbar.html' %}
+
+<div class="container">
+
+    <h2>📄 Upload PDF</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+
+            Upload PDF
+
+        </button>
+
+    </form>
+
+    {% if message %}
+
+        <p class="success">
+
+            {{ message }}
+
+        </p>
+
+    {% endif %}
+
+    <hr>
+
+    <h2>💬 Chat</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="query"
+            placeholder="Ask anything from your document..."
+            required>
+
+        <button type="submit">
+
+            Ask AI
+
+        </button>
+
+    </form>
+
+    <br>
+
+    {% for chat in chats %}
+
+        <div class="chat">
+
+            <div class="user">
+
+                👤 You
+
+            </div>
+
+            <div class="user-msg">
+
+                {{ chat.question }}
+
+            </div>
+
+            <br>
+
+            <div class="ai">
+
+                🤖 AI
+
+            </div>
+
+            <div class="ai-msg">
+
+                {{ chat.answer }}
+
+            </div>
+
+            <hr>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+
+            No conversation yet.
+
+        </p>
+
+    {% endfor %}
+
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>
